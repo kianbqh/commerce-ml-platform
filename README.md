@@ -2,6 +2,14 @@
 
 I use this project to connect retail data modeling with next-basket recommendations. Instacart orders pass through dbt history tables, a learned two-tower retriever, FAISS candidate search and a LambdaMART ranker before reaching an HTTP API.
 
+The retriever picks 100 products for a shopper. Can the ranker put more of their next purchases near the top? On **206,209 held-out Instacart baskets**, LambdaMART raised NDCG@10 from **0.0994 to 0.3028**. Both rankings shared the same 100 candidates and Recall@100 of **0.3166**. These are means over three seeds. [Held-out evaluation](results/orchestration/full-20261103/downstream/summary.json)
+
+![Illustrative grocery receipt with ten fictional candidates before and after reranking. Rolled oats moves from third to first. The measured Instacart results appear below the example.](docs/showcase/ranking-receipt.png)
+
+[Browse the saved dashboard](results/orchestration/full-20261103/dashboard/desktop.png) · [Explore the separate Hillstrom email experiment](experiments/README.md)
+
+## From order history to recommendations
+
 ```mermaid
 flowchart LR
     C[Instacart order CSVs] --> D[dbt labeled-basket split]
