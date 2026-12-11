@@ -1,0 +1,45 @@
+## default: async WAL, bloom 10 bits/key; 1,000,000 keys and reads
+lsmkv db_bench  keys=1000000  key=16B  value=100B  sync_wal=0  bloom_bits=10  raw data=110.6 MB
+------------------------------------------------------------------------------------------
+fillseq       :      37050 ops/s      4.10 MB/s     26.990 us/op  WA 2.13 (SST-only 1.04)
+  levels (files/MB):  L0=1/2.3  L1=4/9.4  L2=42/98.4  L3=2/4.7  | flushes 49 compactions 0 trivial moves 58
+fillrandom    :      13734 ops/s      1.52 MB/s     72.810 us/op  WA 7.11 (SST-only 6.01)
+  levels (files/MB):  L0=1/2.3  L1=5/9.4  L2=49/99.0  L3=2/4.1  | flushes 49 compactions 52 trivial moves 14
+overwrite     :       9431 ops/s      1.04 MB/s    106.038 us/op  WA 8.23 (SST-only 7.13)
+  levels (files/MB):  L0=2/4.7  L1=4/8.1  L2=50/98.4  L3=15/28.2  | flushes 98 compactions 118 trivial moves 25
+readrandom    :     103853 ops/s     11.49 MB/s      9.629 us/op  p50 1.58 us  p99 4.81 us
+  found 1000000 of 1000000 keys
+  bloom: 3477938 table probes, 2456808 skipped by filter (70.6%), false-positive rate 0.89%, data blocks read per Get 1.02
+readmissing   :    1853038 ops/s      0.00 MB/s      0.540 us/op  p50 0.42 us  p99 2.12 us
+  found 0 of 1000000 keys
+  bloom: 3741908 table probes, 3707639 skipped by filter (99.1%), false-positive rate 0.92%, data blocks read per Get 0.03
+readseq       :    3768706 ops/s    416.92 MB/s      0.265 us/op
+deleterandom  :      21983 ops/s      0.34 MB/s     45.490 us/op  WA 8.34 (SST-only 7.24)
+  levels (files/MB):  L1=5/9.0  L2=51/99.9  L3=15/28.2  | flushes 100 compactions 121 trivial moves 25
+## matched comparison: bloom10, fillrandom/readrandom/readmissing
+lsmkv db_bench  keys=1000000  key=16B  value=100B  sync_wal=0  bloom_bits=10  raw data=110.6 MB
+------------------------------------------------------------------------------------------
+fillrandom    :      13094 ops/s      1.45 MB/s     76.372 us/op  WA 7.11 (SST-only 6.01)
+  levels (files/MB):  L0=1/2.3  L1=5/9.4  L2=49/99.0  L3=2/4.1  | flushes 49 compactions 52 trivial moves 14
+readrandom    :     571399 ops/s     63.21 MB/s      1.750 us/op  p50 1.59 us  p99 3.00 us
+  found 1000000 of 1000000 keys
+  bloom: 2544053 table probes, 1535490 skipped by filter (60.4%), false-positive rate 0.91%, data blocks read per Get 1.01
+readmissing   :    1823284 ops/s      0.00 MB/s      0.548 us/op  p50 0.44 us  p99 1.91 us
+  found 0 of 1000000 keys
+  bloom: 2674297 table probes, 2649793 skipped by filter (99.1%), false-positive rate 0.92%, data blocks read per Get 0.02
+## matched comparison: bloom0, fillrandom/readrandom/readmissing
+lsmkv db_bench  keys=1000000  key=16B  value=100B  sync_wal=0  bloom_bits=0  raw data=110.6 MB
+------------------------------------------------------------------------------------------
+fillrandom    :      12598 ops/s      1.39 MB/s     79.380 us/op  WA 7.04 (SST-only 5.95)
+  levels (files/MB):  L0=1/2.3  L1=5/9.3  L2=49/98.0  L3=2/4.0  | flushes 49 compactions 52 trivial moves 14
+readrandom    :     340767 ops/s     37.70 MB/s      2.935 us/op  p50 2.83 us  p99 5.03 us
+  found 1000000 of 1000000 keys
+  bloom: 2544053 table probes, 0 skipped by filter (0.0%), false-positive rate 100.00%, data blocks read per Get 2.54
+readmissing   :     336540 ops/s      0.00 MB/s      2.971 us/op  p50 2.80 us  p99 4.79 us
+  found 0 of 1000000 keys
+  bloom: 2674297 table probes, 0 skipped by filter (0.0%), false-positive rate 100.00%, data blocks read per Get 2.67
+## durable: fdatasync per Put, 200 keys (bounded journal-stall measurement)
+lsmkv db_bench  keys=200  key=16B  value=100B  sync_wal=1  bloom_bits=10  raw data=0.0 MB
+------------------------------------------------------------------------------------------
+fillrandom    :         10 ops/s      0.00 MB/s  100604.016 us/op  WA 1.09 (SST-only 0.00)
+  levels (files/MB):  | flushes 0 compactions 0 trivial moves 0

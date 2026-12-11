@@ -1,0 +1,86 @@
+{
+  "scope": "Only new storage environment/check receipts; original local receipts retained privately",
+  "measurement_values_and_raw_samples_unchanged": true,
+  "unchanged_measurement_sha256": {
+    "real-feature-bench.json": "81bf3b58ffd2410da61a563f4dd2aa26cc51a71c5187fe17b0ac9f95b03287a7",
+    "real-feature-parity.json": "c7a484a27b292d2823834744b2782ab21c0ab274acde319579347d66b2030c39",
+    "synthetic-feature-bench.json": "6f744872ec4f8b1965b0f6fd1ac45990ac909487db4bc8d642352eae41eb266f",
+    "synthetic-feature-bench-provisional.json": "e73a9772de59c983e7d71828007aefc65efaca8c13ed1eaceb65e034fe3a8a2b",
+    "db-bench.txt": "9e42eb4f67ced6f5ac2699e24fe38404eb466d65794a3dbba4475f93629b0553",
+    "feature-latency.png": "6ad5773bf1407a4e812c24be95344492727fd6d7d8be02e2f2987186a2191739"
+  },
+  "files": [
+    {
+      "path": "storage/results/environment.json",
+      "original_receipt_sha256": "f3f7f9c05d555d962c19aafe57154d47336976864cf278e2bdd405372d2f351c",
+      "public_sha256": "17b2252e3dc7097af505b56ea1d8ae736a006b568b6ba6f04330fd7b77e97e81",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    },
+    {
+      "path": "storage/results/environment-provisional.json",
+      "original_receipt_sha256": "701e0ba93872b4759358741988226db5b30c7b047ab89b119f478179f0eb7957",
+      "public_sha256": "6541a794792634f1cc10fb0964483ce9800ada13d2d7e6b8fa646bff57ea8adf",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    },
+    {
+      "path": "storage/results/checks/after-fix-python.xml",
+      "original_receipt_sha256": "73053d1c1cd02d8bb40e0e08184e371aabf818c77e21315d5c92bcf0c6848b07",
+      "public_sha256": "bdd1dd818a38e27897ec75a799f63d41c4df363c72cee4d2656849b8b96c5e33",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    },
+    {
+      "path": "storage/results/checks/after-fix-release.xml",
+      "original_receipt_sha256": "979d27a9d69c93ce0510254158e76ed70e143700153e79514ae9ab93cf9ccf22",
+      "public_sha256": "830e999f2699b0d002760b99c23b5b53b6a80f1a42f3db19b003ecf65de5a9d6",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    },
+    {
+      "path": "storage/results/checks/after-fix-sanitizer.xml",
+      "original_receipt_sha256": "154e67aae2f7b2a776226d68781fab5c52867da806ea0eab04b3c8519bb8f701",
+      "public_sha256": "49e04355d0d0d12aefa319b966e1afcbf70086d0e1a3832e20896c624e5a4356",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    },
+    {
+      "path": "storage/results/checks/before-fix-regressions.xml",
+      "original_receipt_sha256": "730a2cc940017715297158dcf8757159cbbebfbf5deb1b1b1785d8f6a098e436",
+      "public_sha256": "39075025ca9cfb344eec5c313ff5bb57f0012fe6a9d53ee3a584e213aa21f69a",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    },
+    {
+      "path": "storage/results/checks/pre-fix-release-and-python.log",
+      "original_receipt_sha256": "7d7d75b03dcca454b0459034862a3b22034f690b543ab5407c75cf8bb79414a1",
+      "public_sha256": "00a5449db90ac03fad6363b210f89c6cd4796d7b4edddf175e1541087266fca9",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    },
+    {
+      "path": "storage/results/checks/pre-fix-sanitizer.log",
+      "original_receipt_sha256": "ff05f2b49de09069839ac07e711734e332429366b2d9ed9c885d1f37f80dac4d",
+      "public_sha256": "1c4103fd6e718476a3760541de56c10f98a11ee5be032eef605787de74c15fee",
+      "redacted_fields": [
+        "local environment paths",
+        "host identifier"
+      ]
+    }
+  ]
+}

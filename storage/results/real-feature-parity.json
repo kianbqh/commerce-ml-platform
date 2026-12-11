@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-11T14:54:24.667808+00:00",
+  "pairs": 12984631,
+  "feature_fingerprint": "936de0e402c75b6438fc68ea906f1c66235ddf15b490cbe6527bca3271530011",
+  "split_sha256": "b3d8bbef2396dd302465ed4511bf36fce55dd151dd7914f99aa69acd6ea9994b",
+  "stage": "test",
+  "source_array_hashes_match_accepted_manifest": true,
+  "all_pairs_after_reopen_equal": true,
+  "feature_rows": 51200,
+  "features_per_row": 16,
+  "make_features_exact_equal": true,
+  "feature_check_workload": "512 seeded users; 100 candidates each (50 historical draws, 50 uniform draws), seeded float32 scores; not learned-model candidate lists",
+  "online_update_and_restore_reopen": true,
+  "finished_utc": "2026-12-11T14:54:41.980338+00:00"
+}

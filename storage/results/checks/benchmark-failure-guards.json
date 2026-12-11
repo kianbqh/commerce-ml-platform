@@ -1,0 +1,7 @@
+{
+  "invalid_num_exit_code": 1,
+  "write_failure_exit_code": 1,
+  "write_failure_stderr": "write failed after 4 completed operations",
+  "no_success_throughput_emitted": true,
+  "fault": "owned child RLIMIT_FSIZE=512 bytes and ignored SIGXFSZ; no shared files or devices modified"
+}

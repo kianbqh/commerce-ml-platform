@@ -1,0 +1,119 @@
+2026-12-11T13:58:26+00:00
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: /usr/bin/python3.12 (found version "3.12.3") found components: Interpreter
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (2.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: NATIVE_BUILD_ROOT/build-asan
+[  5%] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[ 10%] Building CXX object CMakeFiles/lsmkv.dir/src/crc32.cc.o
+[ 15%] Building CXX object CMakeFiles/lsmkv.dir/src/bloom.cc.o
+[ 20%] Building CXX object CMakeFiles/lsmkv.dir/src/wal.cc.o
+[ 25%] Building CXX object CMakeFiles/lsmkv.dir/src/sstable.cc.o
+[ 30%] Building CXX object CMakeFiles/lsmkv.dir/src/db.cc.o
+[ 35%] Linking CXX static library ../../../lib/libgtest.a
+[ 35%] Built target gtest
+[ 40%] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[ 45%] Linking CXX static library liblsmkv.a
+[ 50%] Linking CXX static library ../../../lib/libgtest_main.a
+[ 50%] Built target gtest_main
+[ 50%] Built target lsmkv
+[ 55%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_skiplist.cc.o
+[ 60%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_bloom.cc.o
+[ 65%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_wal.cc.o
+[ 70%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_sstable.cc.o
+[ 75%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_db.cc.o
+[ 80%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_recovery.cc.o
+[ 85%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_compaction.cc.o
+[ 90%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_c_api.cc.o
+[ 95%] Building CXX object CMakeFiles/lsmkv_tests.dir/src/c_api.cc.o
+[100%] Linking CXX executable lsmkv_tests
+[100%] Built target lsmkv_tests
+Running main() from NATIVE_BUILD_ROOT/build-release/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 22 tests from 8 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SkipList
+[ RUN      ] SkipList.InsertFindOverwrite
+[       OK ] SkipList.InsertFindOverwrite (0 ms)
+[ RUN      ] SkipList.IteratesInOrderAgainstStdMap
+[       OK ] SkipList.IteratesInOrderAgainstStdMap (53 ms)
+[----------] 2 tests from SkipList (53 ms total)
+
+[----------] 2 tests from Bloom
+[ RUN      ] Bloom.NoFalseNegatives
+[       OK ] Bloom.NoFalseNegatives (7 ms)
+[ RUN      ] Bloom.FalsePositiveRateNearOnePercent
+[       OK ] Bloom.FalsePositiveRateNearOnePercent (29 ms)
+[----------] 2 tests from Bloom (37 ms total)
+
+[----------] 3 tests from Wal
+[ RUN      ] Wal.RoundTrip
+[       OK ] Wal.RoundTrip (6 ms)
+[ RUN      ] Wal.TornTailIsIgnored
+[       OK ] Wal.TornTailIsIgnored (1 ms)
+[ RUN      ] Wal.CorruptRecordStopsReplay
+[       OK ] Wal.CorruptRecordStopsReplay (0 ms)
+[----------] 3 tests from Wal (8 ms total)
+
+[----------] 2 tests from SSTable
+[ RUN      ] SSTable.WriteThenPointLookupAndIterate
+[       OK ] SSTable.WriteThenPointLookupAndIterate (4 ms)
+[ RUN      ] SSTable.RejectsGarbageFile
+[       OK ] SSTable.RejectsGarbageFile (0 ms)
+[----------] 2 tests from SSTable (4 ms total)
+
+[----------] 3 tests from DB
+[ RUN      ] DB.BasicPutGetDelete
+[       OK ] DB.BasicPutGetDelete (2862 ms)
+[ RUN      ] DB.RandomOpsMatchStdMapAcrossFlushesAndCompactions
+[       OK ] DB.RandomOpsMatchStdMapAcrossFlushesAndCompactions (635214 ms)
+[ RUN      ] DB.RangeScanWithBounds
+[       OK ] DB.RangeScanWithBounds (28157 ms)
+[----------] 3 tests from DB (666234 ms total)
+
+[----------] 4 tests from Recovery
+[ RUN      ] Recovery.UnflushedWritesComeBackFromWal
+[       OK ] Recovery.UnflushedWritesComeBackFromWal (5076 ms)
+[ RUN      ] Recovery.SurvivesReopenAfterFlushesAndCompactions
+[       OK ] Recovery.SurvivesReopenAfterFlushesAndCompactions (203164 ms)
+[ RUN      ] Recovery.TornWalTailAfterCrash
+[       OK ] Recovery.TornWalTailAfterCrash (1605 ms)
+[ RUN      ] Recovery.KillMinusNineDuringWrites
+[       OK ] Recovery.KillMinusNineDuringWrites (699314 ms)
+[----------] 4 tests from Recovery (909160 ms total)
+
+[----------] 4 tests from Compaction
+[ RUN      ] Compaction.LevelsStayWithinBudgetAndDisjoint
+[       OK ] Compaction.LevelsStayWithinBudgetAndDisjoint (641969 ms)
+[ RUN      ] Compaction.TombstonesAreDroppedAtBottom
+[       OK ] Compaction.TombstonesAreDroppedAtBottom (69362 ms)
+[ RUN      ] Compaction.ObsoleteFilesAreDeleted
+[       OK ] Compaction.ObsoleteFilesAreDeleted (107906 ms)
+[ RUN      ] Compaction.SequentialLoadUsesTrivialMoves
+[       OK ] Compaction.SequentialLoadUsesTrivialMoves (276230 ms)
+[----------] 4 tests from Compaction (1095468 ms total)
+
+[----------] 2 tests from CApi
+[ RUN      ] CApi.PutGetDeleteReopen
+[       OK ] CApi.PutGetDeleteReopen (796 ms)
+[ RUN      ] CApi.FixedWidthBatchesAcrossFlushAndCompaction
+[       OK ] CApi.FixedWidthBatchesAcrossFlushAndCompaction (39578 ms)
+[----------] 2 tests from CApi (40375 ms total)
+
+[----------] Global test environment tear-down
+[==========] 22 tests from 8 test suites ran. (2711345 ms total)
+[  PASSED  ] 22 tests.
+2026-12-11T14:44:02+00:00

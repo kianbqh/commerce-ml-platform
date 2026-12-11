@@ -1,0 +1,126 @@
+2026-12-11T13:54:10+00:00
+Linux WSL_HOST 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 4.4.4
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning (author) at SHARED_TOOLS_ENV/lib/python3.12/site-packages/cmake/data/share/cmake-4.4/Modules/FetchContent.cmake:1386 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:39 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: /usr/bin/python3.12 (found version "3.12.3") found components: Interpreter
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (39.4s)
+-- Generating done (0.2s)
+-- Build files have been written to: NATIVE_BUILD_ROOT/build-release
+[  3%] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[  7%] Building CXX object CMakeFiles/lsmkv.dir/src/crc32.cc.o
+[ 10%] Building CXX object CMakeFiles/lsmkv.dir/src/bloom.cc.o
+[ 14%] Building CXX object CMakeFiles/lsmkv.dir/src/wal.cc.o
+[ 17%] Building CXX object CMakeFiles/lsmkv.dir/src/sstable.cc.o
+[ 21%] Building CXX object CMakeFiles/lsmkv.dir/src/db.cc.o
+[ 25%] Linking CXX static library liblsmkv.a
+[ 25%] Built target lsmkv
+[ 28%] Building CXX object CMakeFiles/lsmkv_c.dir/src/c_api.cc.o
+[ 32%] Building CXX object CMakeFiles/db_bench.dir/bench/db_bench.cc.o
+[ 35%] Linking CXX shared library liblsmkv_c.so
+[ 35%] Built target lsmkv_c
+[ 39%] Linking CXX executable db_bench
+[ 39%] Built target db_bench
+[ 42%] Linking CXX static library ../../../lib/libgtest.a
+[ 42%] Built target gtest
+[ 46%] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[ 50%] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[ 53%] Linking CXX static library ../../../lib/libgtest_main.a
+[ 53%] Built target gtest_main
+[ 57%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_skiplist.cc.o
+[ 60%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_bloom.cc.o
+[ 64%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_wal.cc.o
+[ 67%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_sstable.cc.o
+[ 71%] Linking CXX static library ../../../lib/libgmock.a
+[ 75%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_db.cc.o
+[ 75%] Built target gmock
+[ 78%] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+[ 82%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_recovery.cc.o
+[ 85%] Linking CXX static library ../../../lib/libgmock_main.a
+[ 85%] Built target gmock_main
+[ 89%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_compaction.cc.o
+[ 92%] Building CXX object CMakeFiles/lsmkv_tests.dir/tests/test_c_api.cc.o
+[ 96%] Building CXX object CMakeFiles/lsmkv_tests.dir/src/c_api.cc.o
+[100%] Linking CXX executable lsmkv_tests
+[100%] Built target lsmkv_tests
+Running tests...
+Test project NATIVE_BUILD_ROOT/build-release
+      Start  1: SkipList.InsertFindOverwrite
+ 1/22 Test  #1: SkipList.InsertFindOverwrite .........................   Passed    0.00 sec
+      Start  2: SkipList.IteratesInOrderAgainstStdMap
+ 2/22 Test  #2: SkipList.IteratesInOrderAgainstStdMap ................   Passed    0.01 sec
+      Start  3: Bloom.NoFalseNegatives
+ 3/22 Test  #3: Bloom.NoFalseNegatives ...............................   Passed    0.00 sec
+      Start  4: Bloom.FalsePositiveRateNearOnePercent
+ 4/22 Test  #4: Bloom.FalsePositiveRateNearOnePercent ................   Passed    0.01 sec
+      Start  5: Wal.RoundTrip
+ 5/22 Test  #5: Wal.RoundTrip ........................................   Passed    0.00 sec
+      Start  6: Wal.TornTailIsIgnored
+ 6/22 Test  #6: Wal.TornTailIsIgnored ................................   Passed    0.00 sec
+      Start  7: Wal.CorruptRecordStopsReplay
+ 7/22 Test  #7: Wal.CorruptRecordStopsReplay .........................   Passed    0.00 sec
+      Start  8: SSTable.WriteThenPointLookupAndIterate
+ 8/22 Test  #8: SSTable.WriteThenPointLookupAndIterate ...............   Passed    0.00 sec
+      Start  9: SSTable.RejectsGarbageFile
+ 9/22 Test  #9: SSTable.RejectsGarbageFile ...........................   Passed    0.00 sec
+      Start 10: DB.BasicPutGetDelete
+10/22 Test #10: DB.BasicPutGetDelete .................................   Passed    2.58 sec
+      Start 11: DB.RandomOpsMatchStdMapAcrossFlushesAndCompactions
+11/22 Test #11: DB.RandomOpsMatchStdMapAcrossFlushesAndCompactions ...   Passed  659.89 sec
+      Start 12: DB.RangeScanWithBounds
+12/22 Test #12: DB.RangeScanWithBounds ...............................   Passed   30.34 sec
+      Start 13: Recovery.UnflushedWritesComeBackFromWal
+13/22 Test #13: Recovery.UnflushedWritesComeBackFromWal ..............   Passed    3.91 sec
+      Start 14: Recovery.SurvivesReopenAfterFlushesAndCompactions
+14/22 Test #14: Recovery.SurvivesReopenAfterFlushesAndCompactions ....   Passed  222.61 sec
+      Start 15: Recovery.TornWalTailAfterCrash
+15/22 Test #15: Recovery.TornWalTailAfterCrash .......................   Passed    1.95 sec
+      Start 16: Recovery.KillMinusNineDuringWrites
+16/22 Test #16: Recovery.KillMinusNineDuringWrites ...................   Passed  709.73 sec
+      Start 17: Compaction.LevelsStayWithinBudgetAndDisjoint
+17/22 Test #17: Compaction.LevelsStayWithinBudgetAndDisjoint .........   Passed  642.35 sec
+      Start 18: Compaction.TombstonesAreDroppedAtBottom
+18/22 Test #18: Compaction.TombstonesAreDroppedAtBottom ..............   Passed   70.55 sec
+      Start 19: Compaction.ObsoleteFilesAreDeleted
+19/22 Test #19: Compaction.ObsoleteFilesAreDeleted ...................   Passed  108.07 sec
+      Start 20: Compaction.SequentialLoadUsesTrivialMoves
+20/22 Test #20: Compaction.SequentialLoadUsesTrivialMoves ............   Passed  276.29 sec
+      Start 21: CApi.PutGetDeleteReopen
+21/22 Test #21: CApi.PutGetDeleteReopen ..............................   Passed    1.08 sec
+      Start 22: CApi.FixedWidthBatchesAcrossFlushAndCompaction
+22/22 Test #22: CApi.FixedWidthBatchesAcrossFlushAndCompaction .......   Passed   40.35 sec
+
+100% tests passed out of 22
+
+Total Test time (real) = 2770.86 sec
+.......                                                                  [100%]
+7 passed in 38.59s
+2026-12-11T14:44:46+00:00

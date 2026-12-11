@@ -1,0 +1,18 @@
+{
+  "synthetic-feature-bench-provisional.json": {
+    "status": "provisional concurrent run; retained as measured",
+    "engine_version": "Original package engine, before the wider-range tombstone and truly-disabled-Bloom corrections. It is not the final corrected-engine performance claim.",
+    "environment": "environment-provisional.json preserves its original host/source/binary identities. Final corrected results will have a separate environment.json.",
+    "overlap": "Release and ASan functional DB tests were running during the load and lookup measurement.",
+    "observed_io": "WSL I/O pressure avg60 approximately 83 percent; sampled processes waited in jbd2_log_wait_commit. Memory pressure was zero.",
+    "interpretation": "These are current local measurements under the recorded contention, not an isolated throughput estimate or a production result. No synthetic rerun was substituted."
+  },
+  "read_protocol": "100 candidates for one user: 20 historical draws, with replacement for short histories; 80 distinct guaranteed absent products. Single thread, LSM then NumPy, no excluded warmups, every request compared exactly.",
+  "synthetic-feature-bench.json": {
+    "status": "Corrected engine; separate completed single-pass synthetic workload",
+    "pairs": 1999791,
+    "relationship_to_original": "The original provisional result is retained. Binary identity and contention state differ; load-time changes are not attributed to the fixes.",
+    "relationship_to_real": "Smaller synthetic data; these timings do not replace the full real-cache result."
+  },
+  "engine_comparison": "The default suite reads after fillrandom and overwrite. Corrected continuation records separate matched fillrandom/readrandom/readmissing cases for Bloom10 and Bloom0; only those matched cases support a Bloom ratio."
+}

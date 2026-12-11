@@ -1,0 +1,60 @@
+{
+  "source": "synthetic (uniform keys)",
+  "pairs": 1999791,
+  "n_items": 49688,
+  "load_seconds": 1.4023900370011688,
+  "load_pairs_per_s": 1425987.740383764,
+  "engine_stats_after_load": {
+    "write_amplification": 2.768,
+    "sst_write_amplification": 1.218,
+    "flushes": 53,
+    "compactions": 0,
+    "trivial_moves": 60,
+    "bloom_checks": 0,
+    "bloom_negatives": 0,
+    "bloom_false_positives": 0,
+    "block_reads": 0,
+    "files_per_level": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      53
+    ]
+  },
+  "engine_stats_after_reads": {
+    "write_amplification": 2.768,
+    "sst_write_amplification": 1.218,
+    "flushes": 53,
+    "compactions": 0,
+    "trivial_moves": 60,
+    "bloom_checks": 300000,
+    "bloom_negatives": 293650,
+    "bloom_false_positives": 3301,
+    "block_reads": 6350,
+    "files_per_level": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      53
+    ]
+  },
+  "lsm_request_us": {
+    "p50": 20.53299976978451,
+    "p99": 33.69952148204901,
+    "mean": 21.30880600695188
+  },
+  "searchsorted_request_us": {
+    "p50": 9.688999853096902,
+    "p99": 15.079650147526975,
+    "mean": 11.415734996262472
+  },
+  "lsm_lookups_per_s": 4692895.508428561,
+  "db_bytes": 48735436,
+  "parity_checked_requests": 200
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="2" disabled="0" errors="0" time="7.985" timestamp="2026-12-11T06:20:38.147" name="AllTests">
+  <testsuite name="Bloom" tests="1" failures="1" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-11T06:20:38.147">
+    <testcase name="ZeroBitsDisablesFilter" file="storage/lsmkv/tests/test_bloom.cc" line="8" status="run" result="completed" time="0." timestamp="2026-12-11T06:20:38.147" classname="Bloom">
+      <failure message="storage/lsmkv/tests/test_bloom.cc:12&#x0A;Value of: filter.empty()&#x0A;  Actual: false&#x0A;Expected: true&#x0A;" type=""><![CDATA[storage/lsmkv/tests/test_bloom.cc:12
+Value of: filter.empty()
+  Actual: false
+Expected: true
+]]></failure>
+      <failure message="storage/lsmkv/tests/test_bloom.cc:14&#x0A;Value of: BloomMayContain(filter, &quot;absent&quot;)&#x0A;  Actual: false&#x0A;Expected: true&#x0A;" type=""><![CDATA[storage/lsmkv/tests/test_bloom.cc:14
+Value of: BloomMayContain(filter, "absent")
+  Actual: false
+Expected: true
+]]></failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Compaction" tests="1" failures="1" disabled="0" skipped="0" errors="0" time="7.985" timestamp="2026-12-11T06:20:38.147">
+    <testcase name="WiderNextLevelTombstoneDoesNotResurrectDeeperValue" file="storage/lsmkv/tests/test_compaction.cc" line="19" status="run" result="completed" time="7.985" timestamp="2026-12-11T06:20:38.147" classname="Compaction">
+      <failure message="storage/lsmkv/tests/test_compaction.cc:35&#x0A;Value of: db-&gt;Get(&quot;z&quot;).has_value()&#x0A;  Actual: true&#x0A;Expected: false&#x0A;" type=""><![CDATA[storage/lsmkv/tests/test_compaction.cc:35
+Value of: db->Get("z").has_value()
+  Actual: true
+Expected: false
+]]></failure>
+      <failure message="storage/lsmkv/tests/test_compaction.cc:39&#x0A;Value of: db-&gt;Get(&quot;z&quot;).has_value()&#x0A;  Actual: true&#x0A;Expected: false&#x0A;" type=""><![CDATA[storage/lsmkv/tests/test_compaction.cc:39
+Value of: db->Get("z").has_value()
+  Actual: true
+Expected: false
+]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -29,6 +29,7 @@ flowchart LR
 | [Experiments](experiments/README.md) | Separate 64,000-customer Hillstrom experiment; intervals, CUPED and sequential monitoring |
 | [Arrival replay](orchestration/README.md) | Simulated receipts, keyed corrections, blocking checks and terminal feature export |
 | [Local Spark](spark/README.md) | Physical Parquet partitions and exact read-back against dbt |
+| [Online feature store](storage/README.md) | C++17 LSM-tree with durable updates and exact parity to the ranker’s array lookups |
 
 The original recommendation workflow remains available:
 

@@ -1,0 +1,114 @@
+{
+  "protocol": "One pass; 1M keys/reads except explicitly bounded sync200. Key16B/value100B. Read p50/p99 sample one operation in16.",
+  "db_bench_sha256": "a1e2a4d678fb6fa21efb3b0439c9e1937674da1e54b487838887456a62e4b7d5",
+  "raw_log_sha256": "9e42eb4f67ced6f5ac2699e24fe38404eb466d65794a3dbba4475f93629b0553",
+  "source": "db-bench.txt printed values; throughput, latency and WA retain their printed rounding",
+  "runs": {
+    "default": {
+      "fillseq": {
+        "ops_per_second_rounded": 37050,
+        "mb_per_second_rounded": 4.1,
+        "us_per_op_rounded": 26.99,
+        "write_amplification_rounded": 2.13,
+        "sst_write_amplification_rounded": 1.04
+      },
+      "fillrandom": {
+        "ops_per_second_rounded": 13734,
+        "mb_per_second_rounded": 1.52,
+        "us_per_op_rounded": 72.81,
+        "write_amplification_rounded": 7.11,
+        "sst_write_amplification_rounded": 6.01
+      },
+      "overwrite": {
+        "ops_per_second_rounded": 9431,
+        "mb_per_second_rounded": 1.04,
+        "us_per_op_rounded": 106.038,
+        "write_amplification_rounded": 8.23,
+        "sst_write_amplification_rounded": 7.13
+      },
+      "readrandom": {
+        "ops_per_second_rounded": 103853,
+        "mb_per_second_rounded": 11.49,
+        "us_per_op_rounded": 9.629,
+        "p50_us_sampled": 1.58,
+        "p99_us_sampled": 4.81
+      },
+      "readmissing": {
+        "ops_per_second_rounded": 1853038,
+        "mb_per_second_rounded": 0.0,
+        "us_per_op_rounded": 0.54,
+        "p50_us_sampled": 0.42,
+        "p99_us_sampled": 2.12
+      },
+      "readseq": {
+        "ops_per_second_rounded": 3768706,
+        "mb_per_second_rounded": 416.92,
+        "us_per_op_rounded": 0.265
+      },
+      "deleterandom": {
+        "ops_per_second_rounded": 21983,
+        "mb_per_second_rounded": 0.34,
+        "us_per_op_rounded": 45.49,
+        "write_amplification_rounded": 8.34,
+        "sst_write_amplification_rounded": 7.24
+      }
+    },
+    "matched_bloom10": {
+      "fillrandom": {
+        "ops_per_second_rounded": 13094,
+        "mb_per_second_rounded": 1.45,
+        "us_per_op_rounded": 76.372,
+        "write_amplification_rounded": 7.11,
+        "sst_write_amplification_rounded": 6.01
+      },
+      "readrandom": {
+        "ops_per_second_rounded": 571399,
+        "mb_per_second_rounded": 63.21,
+        "us_per_op_rounded": 1.75,
+        "p50_us_sampled": 1.59,
+        "p99_us_sampled": 3.0
+      },
+      "readmissing": {
+        "ops_per_second_rounded": 1823284,
+        "mb_per_second_rounded": 0.0,
+        "us_per_op_rounded": 0.548,
+        "p50_us_sampled": 0.44,
+        "p99_us_sampled": 1.91
+      }
+    },
+    "matched_bloom0": {
+      "fillrandom": {
+        "ops_per_second_rounded": 12598,
+        "mb_per_second_rounded": 1.39,
+        "us_per_op_rounded": 79.38,
+        "write_amplification_rounded": 7.04,
+        "sst_write_amplification_rounded": 5.95
+      },
+      "readrandom": {
+        "ops_per_second_rounded": 340767,
+        "mb_per_second_rounded": 37.7,
+        "us_per_op_rounded": 2.935,
+        "p50_us_sampled": 2.83,
+        "p99_us_sampled": 5.03
+      },
+      "readmissing": {
+        "ops_per_second_rounded": 336540,
+        "mb_per_second_rounded": 0.0,
+        "us_per_op_rounded": 2.971,
+        "p50_us_sampled": 2.8,
+        "p99_us_sampled": 4.79
+      }
+    },
+    "sync_200": {
+      "fillrandom": {
+        "ops_per_second_rounded": 10,
+        "mb_per_second_rounded": 0.0,
+        "us_per_op_rounded": 100604.016,
+        "write_amplification_rounded": 1.09,
+        "sst_write_amplification_rounded": 0.0
+      }
+    }
+  },
+  "matched_bloom_missing_throughput_ratio": 5.417733404647293,
+  "limits": "Default readrandom follows overwrite; matched runs omit overwrite. Sync200 fits memtable and measures WAL fdatasync with zero SST flushes."
+}
