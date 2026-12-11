@@ -115,7 +115,7 @@ jobs:
           mkdir -p "$M4_CI_ROOT"
           python orchestration/scripts/build_synthetic_fixture.py --out "$M4_SYNTHETIC_FIXTURE" --source-sha "$GITHUB_SHA"
       - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '21.0.13+9'}
+        with: {distribution: temurin, java-version: '21'}
       - name: Install one isolated CPU training environment and retain actual identities
         run: |
           mkdir -p "$M4_CI_ROOT/environment"
